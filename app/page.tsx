@@ -25,6 +25,7 @@ export default function Home() {
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const [flips, setFlips] = useState<boolean[]>([]);
   const [isFlipping, setIsFlipping] = useState(false);
+  const [shareLabel, setShareLabel] = useState("Share");
   const current = stakes[coinCount - 1];
   const mathChoice = current.expectedValue > 50_000 ? "the million-dollar bet" : "the guaranteed $50K";
 
@@ -46,6 +47,26 @@ export default function Home() {
     }, 850);
   };
 
+  const shareGame = async () => {
+    const shareData = {
+      title: "Sure Thing?",
+      text: "Would you take $50K now or toss coins for $1M?",
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        setShareLabel("Link copied");
+        window.setTimeout(() => setShareLabel("Share"), 1800);
+      }
+    } catch {
+      // Closing the native share sheet should leave the game uninterrupted.
+    }
+  };
+
   const resultCopy = useMemo(() => {
     if (outcome === "safe") return { eyebrow: "Locked in", title: "You take home $50,000.", body: "No variance. No regrets. A sure thing is a sure thing." };
     if (outcome === "won") return { eyebrow: "All heads", title: "You won $1,000,000!", body: `Every one of your ${coinCount} ${coinCount === 1 ? "coin landed" : "coins landed"} heads.` };
@@ -60,7 +81,12 @@ export default function Home() {
         <a className="brand" href="#top" aria-label="Sure Thing home">
           <span className="brand-mark">$</span><span>SURE THING?</span>
         </a>
-        <a className="odds-link" href="#odds">See all odds <span>↓</span></a>
+        <div className="header-actions">
+          <a className="odds-link" href="#odds">See all odds <span>↓</span></a>
+          <button className="share-button" type="button" onClick={shareGame} aria-label="Share this game">
+            {shareLabel} <span>↗</span>
+          </button>
+        </div>
       </header>
 
       <section className="hero" id="top">
