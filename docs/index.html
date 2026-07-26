@@ -17,7 +17,7 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit}main{min-height:100svh;overflow:hidden}
     header{height:64px;padding:env(safe-area-inset-top) clamp(16px,4vw,68px) 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:.12em}.mark{width:30px;aspect-ratio:1;border:1px solid;border-radius:50%;display:grid;place-items:center;background:var(--acid);font-size:16px}
-    .share{border:1px solid;background:var(--acid);padding:10px 13px;text-transform:uppercase;font-size:10px;font-weight:900;letter-spacing:.12em;box-shadow:3px 3px 0;cursor:pointer}.share:active{transform:translate(2px,2px);box-shadow:1px 1px 0}
+    .header-actions{display:flex;align-items:center;gap:8px}.share,.sound{border:1px solid;padding:10px 13px;text-transform:uppercase;font-size:10px;font-weight:900;letter-spacing:.12em;box-shadow:3px 3px 0;cursor:pointer}.share{background:var(--acid)}.sound{background:#fff}.share:active,.sound:active{transform:translate(2px,2px);box-shadow:1px 1px 0}
     .hero{min-height:calc(100svh - 64px);padding:clamp(34px,6vw,80px) clamp(16px,4vw,68px);display:grid;grid-template-columns:minmax(280px,.82fr) minmax(480px,1.18fr);gap:clamp(40px,7vw,110px);align-items:center}
     .kicker,.label,.badge span,.result>span,.takeaway>span{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900}.kicker:before{content:"";display:inline-block;width:25px;height:2px;background:var(--orange);margin-right:9px;vertical-align:middle}
     h1{font-size:clamp(64px,9vw,138px);line-height:.82;letter-spacing:-.085em;margin:28px 0 40px;text-transform:uppercase;font-weight:900}.intro{max-width:520px;margin-left:clamp(0px,5vw,70px);font:clamp(18px,2vw,26px)/1.4 Georgia,serif}
@@ -33,13 +33,13 @@
     footer{background:var(--acid);min-height:140px;padding:35px clamp(16px,4vw,68px);display:flex;align-items:end;justify-content:space-between;gap:20px}footer strong{font-size:clamp(28px,4vw,54px);letter-spacing:-.06em}footer p{font:11px Georgia,serif}
     @media(max-width:900px){.hero{grid-template-columns:1fr}.odds{grid-template-columns:1fr}.section-copy{position:static}.takeaway{grid-column:1;margin-top:0}}
     @media(max-width:620px){
-      header{height:58px;padding-inline:16px}.hero{min-height:auto;padding:28px 16px 50px;gap:27px}h1{font-size:clamp(49px,15vw,68px);margin:17px 0 21px}.intro{margin:0;font-size:17px;max-width:34ch}.card{width:calc(100% - 5px);padding:22px 15px 17px;box-shadow:5px 5px 0}.stake{align-items:flex-start}.stake strong{font-size:29px}.badge strong{font-size:15px}.stage{min-height:102px;margin:17px 0;padding:13px 8px;gap:7px}.big{font-size:39px}.coin{width:38px;font-size:16px}.actions{grid-template-columns:1fr;gap:8px}.or{height:13px}.or:before{width:100%;height:1px}.choice{min-height:66px;padding:13px 15px;touch-action:manipulation}.choice strong{font-size:23px}.result p{max-width:100%;padding-bottom:44px}.odds{padding:60px 16px;gap:34px}.section-copy h2{font-size:40px}.row{grid-template-columns:.9fr 1fr 1fr;min-height:52px;align-items:center;padding-inline:7px;font-size:12px}.row span:last-child{display:none}footer{align-items:flex-start;flex-direction:column}}
+      header{height:58px;padding-inline:16px}.header-actions{gap:6px}.share,.sound{padding:9px 10px;font-size:9px;box-shadow:2px 2px 0}.sound .sound-word{display:none}.hero{min-height:auto;padding:28px 16px 50px;gap:27px}h1{font-size:clamp(49px,15vw,68px);margin:17px 0 21px}.intro{margin:0;font-size:17px;max-width:34ch}.card{width:calc(100% - 5px);padding:22px 15px 17px;box-shadow:5px 5px 0}.stake{align-items:flex-start}.stake strong{font-size:29px}.badge strong{font-size:15px}.stage{min-height:102px;margin:17px 0;padding:13px 8px;gap:7px}.big{font-size:39px}.coin{width:38px;font-size:16px}.actions{grid-template-columns:1fr;gap:8px}.or{height:13px}.or:before{width:100%;height:1px}.choice{min-height:66px;padding:13px 15px;touch-action:manipulation}.choice strong{font-size:23px}.result p{max-width:100%;padding-bottom:44px}.odds{padding:60px 16px;gap:34px}.section-copy h2{font-size:40px}.row{grid-template-columns:.9fr 1fr 1fr;min-height:52px;align-items:center;padding-inline:7px;font-size:12px}.row span:last-child{display:none}footer{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flipping{animation:none}}
   </style>
 </head>
 <body>
 <main>
-  <header><div class="brand"><span class="mark">$</span><span>SURE THING?</span></div><button class="share" id="share">Share ↗</button></header>
+  <header><div class="brand"><span class="mark">$</span><span>SURE THING?</span></div><div class="header-actions"><button class="sound" id="sound" aria-pressed="true" aria-label="Turn sound off"><span aria-hidden="true" id="sound-icon">🔊</span> <span class="sound-word" id="sound-word">Sound on</span></button><button class="share" id="share">Share ↗</button></div></header>
   <section class="hero" id="top">
     <div>
       <p class="kicker">A tiny experiment in risk</p>
@@ -72,8 +72,41 @@
   const stakes=Array.from({length:10},(_,i)=>({coins:i+1,denominator:2**(i+1),percent:100/2**(i+1),ev:1000000/2**(i+1)}));
   const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
   const pct=n=>(n>=1?n.toLocaleString("en-US",{maximumFractionDigits:4}):n.toLocaleString("en-US",{maximumFractionDigits:8}))+"%";
-  let count=1,busy=false;
+  let count=1,busy=false,soundOn=true,audioContext;
   const $=id=>document.getElementById(id),stage=$("stage"),decision=$("decision"),range=$("range");
+  function getAudio(){
+    if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    return audioContext;
+  }
+  function noiseBuffer(ctx,duration){
+    const buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),data=buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+    return buffer;
+  }
+  function playApplause(){
+    if(!soundOn)return;
+    const ctx=getAudio(),start=ctx.currentTime+.03,master=ctx.createGain();
+    master.gain.setValueAtTime(.0001,start);master.gain.exponentialRampToValueAtTime(.7,start+.12);master.gain.exponentialRampToValueAtTime(.0001,start+2.35);master.connect(ctx.destination);
+    for(let i=0;i<52;i++){
+      const at=start+Math.random()*1.85,source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+      source.buffer=noiseBuffer(ctx,.055);filter.type="bandpass";filter.frequency.value=900+Math.random()*1700;filter.Q.value=.7;
+      gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.12+Math.random()*.18,at+.006);gain.gain.exponentialRampToValueAtTime(.0001,at+.05);
+      source.connect(filter).connect(gain).connect(master);source.start(at);
+    }
+  }
+  function playBoo(){
+    if(!soundOn)return;
+    const ctx=getAudio(),start=ctx.currentTime+.03,master=ctx.createGain(),murmur=ctx.createBufferSource(),lowpass=ctx.createBiquadFilter();
+    master.gain.setValueAtTime(.0001,start);master.gain.exponentialRampToValueAtTime(.38,start+.16);master.gain.setValueAtTime(.38,start+1.35);master.gain.exponentialRampToValueAtTime(.0001,start+2.15);master.connect(ctx.destination);
+    murmur.buffer=noiseBuffer(ctx,2.2);lowpass.type="lowpass";lowpass.frequency.value=420;murmur.connect(lowpass).connect(master);murmur.start(start);
+    for(let i=0;i<7;i++){
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),at=start+Math.random()*.16,freq=105+Math.random()*75;
+      osc.type=i%2?"sawtooth":"triangle";osc.frequency.setValueAtTime(freq,at);osc.frequency.linearRampToValueAtTime(freq*.72,at+1.75);
+      gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.045+Math.random()*.035,at+.2);gain.gain.exponentialRampToValueAtTime(.0001,at+1.95);
+      osc.connect(gain).connect(master);osc.start(at);osc.stop(at+2);
+    }
+  }
   function resetResult(){
     const s=stakes[count-1];
     $("coin-title").textContent=count+" "+(count===1?"coin":"coins");$("one-in").textContent="1 in "+s.denominator.toLocaleString();
@@ -88,12 +121,13 @@
   }
   function takeSafe(){stage.innerHTML='<div class="placeholder"><span class="big">$50K</span><span>guaranteed</span></div>';showResult(true,"Locked in","You take home $50,000.","No variance. No regrets. A sure thing is a sure thing.")}
   function toss(){
-    if(busy)return;busy=true;const flips=Array.from({length:count},()=>Math.random()<.5);stage.innerHTML=flips.map(()=>'<span class="coin flipping">?</span>').join("");
-    setTimeout(()=>{stage.innerHTML=flips.map(h=>'<span class="coin '+(h?"heads":"tails")+'">'+(h?"H":"T")+'</span>').join("");const won=flips.every(Boolean);showResult(won,won?"All heads":"Not this time",won?"You won $1,000,000!":"The million is gone.",won?"Every coin landed heads.":"At least one coin landed tails. Reset and test your nerve again.");busy=false},850);
+    if(busy)return;busy=true;if(soundOn)getAudio();const flips=Array.from({length:count},()=>Math.random()<.5);stage.innerHTML=flips.map(()=>'<span class="coin flipping">?</span>').join("");
+    setTimeout(()=>{stage.innerHTML=flips.map(h=>'<span class="coin '+(h?"heads":"tails")+'">'+(h?"H":"T")+'</span>').join("");const won=flips.every(Boolean);showResult(won,won?"All heads":"Not this time",won?"You won $1,000,000!":"The million is gone.",won?"Every coin landed heads.":"At least one coin landed tails. Reset and test your nerve again.");won?playApplause():playBoo();busy=false},850);
   }
   range.oninput=e=>{count=+e.target.value;resetResult()};
   stakes.forEach(s=>{const b=document.createElement("button");b.className="row pick";b.innerHTML='<span><b>'+String(s.coins).padStart(2,"0")+'</b> '+s.coins+" "+(s.coins===1?"coin":"coins")+'</span><span>1 / '+s.denominator.toLocaleString()+'</span><span>'+pct(s.percent)+'</span><span>'+money.format(s.ev)+'</span>';b.onclick=()=>{count=s.coins;range.value=count;resetResult();scrollTo({top:0,behavior:"smooth"})};$("table").appendChild(b)});
   $("share").onclick=async()=>{const data={title:"Sure Thing?",text:"Would you take $50K now or toss coins for $1M?",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$("share").textContent="Link copied";setTimeout(()=>$("share").textContent="Share ↗",1800)}}catch{}};
+  $("sound").onclick=()=>{soundOn=!soundOn;$("sound").setAttribute("aria-pressed",soundOn);$("sound").setAttribute("aria-label",soundOn?"Turn sound off":"Turn sound on");$("sound-icon").textContent=soundOn?"🔊":"🔇";$("sound-word").textContent=soundOn?"Sound on":"Sound off";if(soundOn)getAudio();};
   resetResult();
 </script>
 </body>
