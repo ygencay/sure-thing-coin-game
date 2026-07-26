@@ -76,7 +76,7 @@
   const $=id=>document.getElementById(id),stage=$("stage"),decision=$("decision"),range=$("range");
   function resetResult(){
     const s=stakes[count-1];
-    $("coin-title").textContent=count+" "+(count===1?"coin":"coins");$("one-in").textContent="1 in "+s.denominator.toLocaleString();$("toss-label").textContent="Toss "+count;
+    $("coin-title").textContent=count+" "+(count===1?"coin":"coins");$("one-in").textContent="1 in "+s.denominator.toLocaleString();
     stage.innerHTML='<div class="placeholder"><span class="big">'+pct(s.percent)+'</span><span>chance of winning</span></div>';
     decision.innerHTML='<div class="actions"><button class="choice safe" id="safe"><span><small>Take the money</small><strong>$50K now</strong></span><span class="arrow">↗</span></button><div class="or"><span>OR</span></div><button class="choice risk" id="risk"><span><small>Risk it all</small><strong>Toss '+count+'</strong></span><span class="arrow">↗</span></button></div>';
     $("ev").innerHTML='Expected value: <strong>'+money.format(s.ev)+'</strong>. Purely by the math, '+(s.ev>50000?"the million-dollar bet":"the guaranteed $50K")+' has the higher value.';
