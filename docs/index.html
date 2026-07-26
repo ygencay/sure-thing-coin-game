@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#d7ff43">
+  <title>Sure Thing? — $50K or the Million-Dollar Toss</title>
+  <meta name="description" content="Take a guaranteed $50,000 or test your luck for $1 million with up to 10 coin tosses.">
+  <meta property="og:title" content="Sure Thing?">
+  <meta property="og:description" content="$50K now—or toss up to 10 coins for $1M?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ygencay.github.io/sure-thing-coin-game/">
+  <meta property="og:image" content="https://ygencay.github.io/sure-thing-coin-game/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root{--ink:#161616;--paper:#f2efe7;--acid:#d7ff43;--orange:#ff6433;--blue:#2a5bff;--line:rgba(22,22,22,.2)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{color:inherit}main{min-height:100svh;overflow:hidden}
+    header{height:64px;padding:env(safe-area-inset-top) clamp(16px,4vw,68px) 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:900;letter-spacing:.12em}.mark{width:30px;aspect-ratio:1;border:1px solid;border-radius:50%;display:grid;place-items:center;background:var(--acid);font-size:16px}
+    .share{border:1px solid;background:var(--acid);padding:10px 13px;text-transform:uppercase;font-size:10px;font-weight:900;letter-spacing:.12em;box-shadow:3px 3px 0;cursor:pointer}.share:active{transform:translate(2px,2px);box-shadow:1px 1px 0}
+    .hero{min-height:calc(100svh - 64px);padding:clamp(34px,6vw,80px) clamp(16px,4vw,68px);display:grid;grid-template-columns:minmax(280px,.82fr) minmax(480px,1.18fr);gap:clamp(40px,7vw,110px);align-items:center}
+    .kicker,.label,.badge span,.result>span,.takeaway>span{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:900}.kicker:before{content:"";display:inline-block;width:25px;height:2px;background:var(--orange);margin-right:9px;vertical-align:middle}
+    h1{font-size:clamp(64px,9vw,138px);line-height:.82;letter-spacing:-.085em;margin:28px 0 40px;text-transform:uppercase;font-weight:900}.intro{max-width:520px;margin-left:clamp(0px,5vw,70px);font:clamp(18px,2vw,26px)/1.4 Georgia,serif}
+    .card{background:#fff;border:1px solid;box-shadow:9px 9px 0;padding:clamp(22px,3vw,42px);position:relative}.card:before{content:"YOUR MOVE";position:absolute;top:-12px;right:20px;background:var(--blue);color:#fff;padding:7px 11px;font-size:9px;font-weight:900;letter-spacing:.16em}
+    .stake{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.stake>div:first-child{display:flex;flex-direction:column;gap:7px}.stake strong{font-size:clamp(28px,3vw,42px);text-transform:uppercase;letter-spacing:-.04em}.badge{text-align:right}.badge span{display:block;opacity:.5;margin-bottom:6px}.badge strong{font:20px Georgia,serif}
+    .range{width:100%;height:30px;margin:21px 0 0;accent-color:var(--blue);cursor:pointer}.range-labels{display:flex;justify-content:space-between;text-transform:uppercase;font-size:8px;font-weight:900;letter-spacing:.11em;opacity:.45}
+    .stage{min-height:116px;margin:22px 0;background:var(--paper);border:1px solid;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:15px}.placeholder{text-align:center;display:flex;flex-direction:column;gap:3px;text-transform:uppercase;font-size:9px;font-weight:900;letter-spacing:.15em}.big{font-size:clamp(38px,5vw,62px);line-height:1;letter-spacing:-.05em;color:var(--blue)}
+    .coin{width:clamp(39px,4vw,55px);aspect-ratio:1;border-radius:50%;border:2px solid;display:grid;place-items:center;font-size:19px;font-weight:900;box-shadow:3px 3px 0}.heads{background:var(--acid)}.tails{background:var(--orange);color:#fff}.flipping{background:var(--blue);color:#fff;animation:flip .35s linear infinite}@keyframes flip{50%{transform:translateY(-8px) rotateY(180deg)}}
+    .actions{display:grid;grid-template-columns:1fr 38px 1fr;align-items:stretch}.choice{border:1px solid;padding:17px;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;transition:.16s}.choice:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0}.safe{background:var(--acid)}.risk{background:var(--orange);color:#fff}.choice small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}.choice strong{display:block;font-size:clamp(20px,2vw,27px);text-transform:uppercase;letter-spacing:-.04em}.arrow{font-size:23px}.or{display:grid;place-items:center;position:relative}.or:before{content:"";position:absolute;width:1px;height:100%;background:var(--ink)}.or span{z-index:1;background:#fff;padding:5px 0;font:italic 12px Georgia,serif}
+    .ev{margin:15px 0 0;text-align:center;font:12px/1.45 Georgia,serif}.result{min-height:120px;border:1px solid;padding:18px 20px;position:relative}.result.good{background:var(--acid)}.result.bad{background:var(--orange);color:#fff}.result h2{margin:7px 0;text-transform:uppercase;font-size:clamp(23px,3vw,34px);letter-spacing:-.05em}.result p{margin:0;font:13px Georgia,serif;max-width:68%}.again{position:absolute;right:16px;bottom:16px;border:1px solid;background:transparent;padding:8px 10px;text-transform:uppercase;font-size:9px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+    .odds{background:var(--ink);color:var(--paper);padding:clamp(64px,9vw,120px) clamp(16px,7vw,105px);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(45px,8vw,120px)}.section-copy{align-self:start;position:sticky;top:35px}.section-copy h2{font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.065em;text-transform:uppercase;margin:25px 0}.section-copy>p:last-child{font:16px/1.55 Georgia,serif;opacity:.7;max-width:380px}
+    .table{border-top:1px solid rgba(242,239,231,.35)}.row{width:100%;border:0;border-bottom:1px solid rgba(242,239,231,.22);background:transparent;color:inherit;display:grid;grid-template-columns:1.2fr 1fr 1.1fr 1fr;text-align:left;padding:17px 13px;font-size:13px}.row.head{text-transform:uppercase;letter-spacing:.1em;font-size:8px;opacity:.6;padding-block:10px}.row.pick{cursor:pointer}.row.pick:hover,.row.active{background:var(--acid);color:var(--ink)}.row b{font-size:9px;opacity:.55;margin-right:9px}.takeaway{grid-column:2;border-left:4px solid var(--orange);padding-left:20px;margin-top:-55px;max-width:540px}.takeaway>span{color:var(--orange)}.takeaway p{margin:9px 0 0;font:17px/1.5 Georgia,serif}
+    footer{background:var(--acid);min-height:140px;padding:35px clamp(16px,4vw,68px);display:flex;align-items:end;justify-content:space-between;gap:20px}footer strong{font-size:clamp(28px,4vw,54px);letter-spacing:-.06em}footer p{font:11px Georgia,serif}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.odds{grid-template-columns:1fr}.section-copy{position:static}.takeaway{grid-column:1;margin-top:0}}
+    @media(max-width:620px){
+      header{height:58px;padding-inline:16px}.hero{min-height:auto;padding:28px 16px 50px;gap:27px}h1{font-size:clamp(49px,15vw,68px);margin:17px 0 21px}.intro{margin:0;font-size:17px;max-width:34ch}.card{width:calc(100% - 5px);padding:22px 15px 17px;box-shadow:5px 5px 0}.stake{align-items:flex-start}.stake strong{font-size:29px}.badge strong{font-size:15px}.stage{min-height:102px;margin:17px 0;padding:13px 8px;gap:7px}.big{font-size:39px}.coin{width:38px;font-size:16px}.actions{grid-template-columns:1fr;gap:8px}.or{height:13px}.or:before{width:100%;height:1px}.choice{min-height:66px;padding:13px 15px;touch-action:manipulation}.choice strong{font-size:23px}.result p{max-width:100%;padding-bottom:44px}.odds{padding:60px 16px;gap:34px}.section-copy h2{font-size:40px}.row{grid-template-columns:.9fr 1fr 1fr;min-height:52px;align-items:center;padding-inline:7px;font-size:12px}.row span:last-child{display:none}footer{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flipping{animation:none}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div class="brand"><span class="mark">$</span><span>SURE THING?</span></div><button class="share" id="share">Share ↗</button></header>
+  <section class="hero" id="top">
+    <div>
+      <p class="kicker">A tiny experiment in risk</p>
+      <h1>How lucky<br>do you feel?</h1>
+      <p class="intro">Take a guaranteed <strong>$50,000</strong> right now—or bet on every coin landing heads for <strong>$1 million.</strong></p>
+    </div>
+    <div class="card">
+      <div class="stake"><div><span class="label">Set the risk</span><strong id="coin-title">1 coin</strong></div><div class="badge"><span>Win chance</span><strong id="one-in">1 in 2</strong></div></div>
+      <input class="range" id="range" type="range" min="1" max="10" value="1" aria-label="Number of coins">
+      <div class="range-labels"><span>1 coin</span><span>10 coins</span></div>
+      <div class="stage" id="stage"><div class="placeholder"><span class="big" id="percent">50%</span><span>chance of winning</span></div></div>
+      <div id="decision">
+        <div class="actions">
+          <button class="choice safe" id="safe"><span><small>Take the money</small><strong>$50K now</strong></span><span class="arrow">↗</span></button>
+          <div class="or"><span>OR</span></div>
+          <button class="choice risk" id="risk"><span><small>Risk it all</small><strong id="toss-label">Toss 1</strong></span><span class="arrow">↗</span></button>
+        </div>
+      </div>
+      <p class="ev" id="ev"></p>
+    </div>
+  </section>
+  <section class="odds" id="odds">
+    <div class="section-copy"><p class="kicker">The probability ladder</p><h2>Every extra coin<br>cuts your chance in half.</h2><p>To win, every coin must land heads. One tail and the bet is over.</p></div>
+    <div class="table" id="table"><div class="row head"><span>Coins</span><span>Fraction</span><span>Win chance</span><span>Expected value</span></div></div>
+    <aside class="takeaway"><span>The crossover</span><p>At <strong>4 coins</strong>, the bet is worth $62,500 on average. At <strong>5 coins</strong>, it falls to $31,250—below the guaranteed $50K.</p></aside>
+  </section>
+  <footer><strong>SURE THING?</strong><p>A probability experiment. No real money involved.</p></footer>
+</main>
+<script>
+  const stakes=Array.from({length:10},(_,i)=>({coins:i+1,denominator:2**(i+1),percent:100/2**(i+1),ev:1000000/2**(i+1)}));
+  const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  const pct=n=>(n>=1?n.toLocaleString("en-US",{maximumFractionDigits:4}):n.toLocaleString("en-US",{maximumFractionDigits:8}))+"%";
+  let count=1,busy=false;
+  const $=id=>document.getElementById(id),stage=$("stage"),decision=$("decision"),range=$("range");
+  function resetResult(){
+    const s=stakes[count-1];
+    $("coin-title").textContent=count+" "+(count===1?"coin":"coins");$("one-in").textContent="1 in "+s.denominator.toLocaleString();$("toss-label").textContent="Toss "+count;
+    stage.innerHTML='<div class="placeholder"><span class="big">'+pct(s.percent)+'</span><span>chance of winning</span></div>';
+    decision.innerHTML='<div class="actions"><button class="choice safe" id="safe"><span><small>Take the money</small><strong>$50K now</strong></span><span class="arrow">↗</span></button><div class="or"><span>OR</span></div><button class="choice risk" id="risk"><span><small>Risk it all</small><strong>Toss '+count+'</strong></span><span class="arrow">↗</span></button></div>';
+    $("ev").innerHTML='Expected value: <strong>'+money.format(s.ev)+'</strong>. Purely by the math, '+(s.ev>50000?"the million-dollar bet":"the guaranteed $50K")+' has the higher value.';
+    $("safe").onclick=takeSafe;$("risk").onclick=toss;
+    document.querySelectorAll(".row.pick").forEach((r,i)=>r.classList.toggle("active",i+1===count));
+  }
+  function showResult(good,eyebrow,title,body){
+    decision.innerHTML='<div class="result '+(good?"good":"bad")+'" role="status"><span>'+eyebrow+'</span><h2>'+title+'</h2><p>'+body+'</p><button class="again" id="again">Play again</button></div>';$("again").onclick=resetResult;
+  }
+  function takeSafe(){stage.innerHTML='<div class="placeholder"><span class="big">$50K</span><span>guaranteed</span></div>';showResult(true,"Locked in","You take home $50,000.","No variance. No regrets. A sure thing is a sure thing.")}
+  function toss(){
+    if(busy)return;busy=true;const flips=Array.from({length:count},()=>Math.random()<.5);stage.innerHTML=flips.map(()=>'<span class="coin flipping">?</span>').join("");
+    setTimeout(()=>{stage.innerHTML=flips.map(h=>'<span class="coin '+(h?"heads":"tails")+'">'+(h?"H":"T")+'</span>').join("");const won=flips.every(Boolean);showResult(won,won?"All heads":"Not this time",won?"You won $1,000,000!":"The million is gone.",won?"Every coin landed heads.":"At least one coin landed tails. Reset and test your nerve again.");busy=false},850);
+  }
+  range.oninput=e=>{count=+e.target.value;resetResult()};
+  stakes.forEach(s=>{const b=document.createElement("button");b.className="row pick";b.innerHTML='<span><b>'+String(s.coins).padStart(2,"0")+'</b> '+s.coins+" "+(s.coins===1?"coin":"coins")+'</span><span>1 / '+s.denominator.toLocaleString()+'</span><span>'+pct(s.percent)+'</span><span>'+money.format(s.ev)+'</span>';b.onclick=()=>{count=s.coins;range.value=count;resetResult();scrollTo({top:0,behavior:"smooth"})};$("table").appendChild(b)});
+  $("share").onclick=async()=>{const data={title:"Sure Thing?",text:"Would you take $50K now or toss coins for $1M?",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);$("share").textContent="Link copied";setTimeout(()=>$("share").textContent="Share ↗",1800)}}catch{}};
+  resetResult();
+</script>
+</body>
+</html>
